@@ -1,0 +1,39 @@
+## Machine spec
+
+Macbook Pro
+
+CPU: 2 GHz Intel Core i7
+
+MEM: 8G 1333 MHz DDR3
+
+## Inproc Latency
+
+ZeroMQ (c++) 
+
+    ./inproc_lat 10B/100B/1K/10K/100K 1000000
+    11.480   11.980   11.488   11.774   11.249 [us]
+
+JeroMQ
+
+    java -server perf.InprocLat 10B/100B/1K/10K/100K 1000000
+    9.106    9.043    8.987    9.101    9.272 [us]
+
+## Inproc Throughput
+
+TBD
+
+## Local Latency (Using 127.0.0.1)
+
+TBD
+
+## Local Throughput (Using 127.0.0.1)
+
+TBD
+
+## Remote Latency 
+
+TBD
+
+## Remote Throughput 
+
+TBD
