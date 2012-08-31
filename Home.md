@@ -8,5 +8,5 @@ JeroMQ ported guide [examples](https://github.com/miniway/jeromq/tree/master/src
 
 ## Cautions
 
-* Do not use Thread.interrupt. A internal pipe which is used to signal ZMQ commands will be shutdown unexpectedly.  
+* Context.term() must be called before interrupting a thread by Thread.interrupt. Otherwise internal pipe which is used to signal ZMQ commands will be shutdown unexpectedly.  
 
