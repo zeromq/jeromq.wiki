@@ -26,14 +26,17 @@ TBD
 
 TBD
 
-## Local Throughput (Using 127.0.0.1)
+## TCP Throughput (Using 127.0.0.1)
 
-TBD
+ZeroMQ PULL / ZeroMQ PUSH
 
-## Remote Latency 
+    ./local_thr tcp://*:5555 10B/100B/1K/10K/100K 10000000 (bind)
+    ./remote_thr tcp://localhost:5555 10B/100B/1K/10K/100K 10000000 (connect)
+    5758013     2272273     767917     65393    11941   [msg/s]
 
-TBD
+ZeroMQ PULL / JeroMQ PUSH 
 
-## Remote Throughput 
-
-TBD
+    ./local_thr tcp://*:5555 10B/100B/1K/10K/100K 10000000 (bind)
+    java -server perf.RemoteThr tcp://localhost:5555 10B/100B/1K/10K/100K 10000000 (connect)
+    5758013     2272273     767917     65393    11941   [msg/s]
+    5423075     2328149     648161     57821    14138   [msg/s]
