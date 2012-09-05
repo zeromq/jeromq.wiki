@@ -18,5 +18,6 @@ JeroMQ ported guide [examples](https://github.com/miniway/jeromq/tree/master/src
  * At PUSH/PULL, PUSH will block sending messages when there's no available PULL. Otherwise one of available PULL can receive the messages.    
  * If you're interested in LWM (Low Water Mark) also please refer compute_lwm at [Pipe.java](https://github.com/miniway/jeromq/blob/master/src/main/java/zmq/Pipe.java)  
 
-## Recommended JVM options
-* -XX:+AggressiveOpts -XX:+UseCompressedOops would sometimes increase performance
+## JVM options
+* -XX:+AggressiveOpts -XX:+UseCompressedOops might increase performance a little bit or not at 64bit OS
+* -XX:+UseBiasedLocking might increase performance a little bit or not
