@@ -34,9 +34,8 @@ ZeroMQ PULL / ZeroMQ PUSH
     ./remote_thr tcp://localhost:5555 10B/100B/1K/10K/100K 10000000 (connect)
     5758013     2272273     767917     65393    11941   [msg/s]
 
-ZeroMQ PULL / JeroMQ PUSH 
+ZeroMQ PULL / JeroMQ PUSH (to verify message send speed)
 
     ./local_thr tcp://*:5555 10B/100B/1K/10K/100K 10000000 (bind)
     java -server perf.RemoteThr tcp://localhost:5555 10B/100B/1K/10K/100K 10000000 (connect)
-    5758013     2272273     767917     65393    11941   [msg/s]
     5423075     2328149     648161     57821    14138   [msg/s]
