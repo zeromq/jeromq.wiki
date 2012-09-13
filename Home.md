@@ -19,5 +19,6 @@ JeroMQ ported guide [examples](https://github.com/miniway/jeromq/tree/master/src
  * If you're interested in LWM (Low Water Mark) also please refer compute_lwm at [Pipe.java](https://github.com/miniway/jeromq/blob/master/src/main/java/zmq/Pipe.java)  
 
 ## JVM options
+* -XX:+UseConcMarkSweepGC
 * -XX:+AggressiveOpts -XX:+UseCompressedOops might increase performance a little bit or not at 64bit OS
 * -XX:+UseBiasedLocking might increase performance a little bit or not
