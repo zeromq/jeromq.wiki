@@ -19,6 +19,10 @@ JeroMQ ported guide [examples](https://github.com/miniway/jeromq/tree/master/src
  * If you're interested in LWM (Low Water Mark) also please refer compute_lwm at [Pipe.java](https://github.com/miniway/jeromq/blob/master/src/main/java/zmq/Pipe.java)  
 
 ## JVM options
-* -XX:+UseConcMarkSweepGC
-* -XX:+AggressiveOpts -XX:+UseCompressedOops might increase performance a little bit or not at 64bit OS
+* -server -XX:+UseConcMarkSweepGC
+* -XX:+TieredCompilation (if you're using the latest JVM)
+ * At java7, tiered compilation is now the default mode for the server VM
+* -XX:+AggressiveOpts 
+* -XX:+UseCompressedOops might increase performance a little bit or not at 64bit OS
+ * enabled by default in Java SE 6u23 and later. In Java SE 7, use of compressed oops is the default for 64-bit JVM processes when -Xmx isn't specified and for values of -Xmx less than 32 gigabytes.
 * -XX:+UseBiasedLocking might increase performance a little bit or not
