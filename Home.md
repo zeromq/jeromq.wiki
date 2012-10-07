@@ -9,6 +9,26 @@ JeroMQ ported guide [examples](https://github.com/miniway/jeromq/tree/master/src
 ## Cautions
 
 * Context.term() must be called before interrupting a thread by Thread.interrupt. Otherwise internal pipe which is used to signal ZMQ commands will be shutdown unexpectedly.  
+* When you use the org.jeromq.ZMQ.Poller, it opens a Selector by using (java.nio.channels.Selector.open) right before _poll_ then close the selector by default. You should disable it by setAutoClose(false) and _poll_ many times on a existing poller when you want to increase performance. Also don't forget to call _close_.
+
+   /* bad */
+   while(true) {
+      ZMQ.Poller items = ctx.getContext().poller();
+      items.register(socket, ZMQ.Poller.POLLIN);
+      items.poll(timeout);
+      // blabla
+   }
+
+   /* good */
+   ZMQ.Poller items = ctx.getContext().poller();
+   items.setAutoClose(false);
+   items.register(socket, ZMQ.Poller.POLLIN);
+
+   while(true) {
+      items.poll(timeout);
+      // blabla
+   }
+   items.close();
 
 ## Common mistakes (Already mentioned at the [zguide](http://zguide.zeromq.org/) )
 * Close all the sockets property otherwise Context.term() will wait forever
