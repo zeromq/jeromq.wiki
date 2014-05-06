@@ -1,10 +1,7 @@
-## Machine spec
+## Testmachine Macbook Pro
 
-Macbook Pro
-
-CPU: 2 GHz Intel Core i7
-
-MEM: 8G 1333 MHz DDR3
+- CPU: 2 GHz Intel Core i7
+- MEM: 8G 1333 MHz DDR3
 
 ## Inproc Latency
 
@@ -26,15 +23,23 @@ TBD
 
 TBD
 
-## TCP Throughput (Using 127.0.0.1)
+## TCP Throughput (Using 127.0.0.1 & 10M Messages)
 
-ZeroMQ PULL / ZeroMQ PUSH
+Messages per second          |      10B |     100B |       1K |      10K |     100K
+-----------------------------|---------:|---------:|---------:|---------:|---------:
+ZeroMQ PULL - ZeroMQ PUSH    |  5758013 |  2272273 |   767917 |    65393 |    11941
+ZeroMQ PULL - JeroMQ PUSH    |  5423075 |  2328149 |   648161 |    57821 |    14138
+Comparison (ZZ/ZJ)           |     0.94 |     0.98 |     1.18 |     1.13 |     0.84
+
+#### Invoked test-commands
+
+ZeroMQ PULL - ZeroMQ PUSH:
 
     ./local_thr tcp://*:5555 10B/100B/1K/10K/100K 10000000 (bind)
     ./remote_thr tcp://localhost:5555 10B/100B/1K/10K/100K 10000000 (connect)
     5758013     2272273     767917     65393    11941   [msg/s]
 
-ZeroMQ PULL / JeroMQ PUSH (to verify message send speed)
+ZeroMQ PULL - JeroMQ PUSH (to verify message send speed)
 
     ./local_thr tcp://localhost:5555 10B/100B/1K/10K/100K 10000000 (bind)
     java -server perf.RemoteThr tcp://localhost:5555 10B/100B/1K/10K/100K 10000000 (connect)
