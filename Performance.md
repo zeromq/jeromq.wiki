@@ -29,7 +29,7 @@ Messages per second          |      10B |     100B |       1K |      10K |     1
 -----------------------------|---------:|---------:|---------:|---------:|---------:
 ZeroMQ PULL - ZeroMQ PUSH    |  5758013 |  2272273 |   767917 |    65393 |    11941
 ZeroMQ PULL - JeroMQ PUSH    |  5423075 |  2328149 |   648161 |    57821 |    14138
-Comparison (ZZ/ZJ)           |     0.94 |     0.98 |     1.18 |     1.13 |     0.84
+Comparison (J/Z), or how much faster/slower is Jero    |     0.94 |     1.02 |     0.84 |     0.88 |     1.18
 
 #### Invoked test-commands
 
