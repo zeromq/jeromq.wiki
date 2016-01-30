@@ -2,7 +2,7 @@ As we might already know, zeromq Sockets are not thread-safe but `zmq.Ctx` is. S
  
 ```java
 // in main thread
-ZContext context = new ZContxt();
+ZContext context = new ZContext();
 ZContext shadowContext = ZContext.shadhow(context);
 new ProxyThread(shadowContext).run();
 // wait termination request, ex Ctrl-C
