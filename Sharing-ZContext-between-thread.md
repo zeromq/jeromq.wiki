@@ -13,8 +13,8 @@ context.destroy(); // sends context term message and waits all sockets closed by
 Socket s1 = shadownContext.createSocket(...);
 Socket s2 = shadownContext.createSocket(...);
 ZMQ.proxy(s1, s2, ...);
-// when parent context.destory() is called, proxy is terminated 
-shadownContext.destory();
+// when parent context.destroy() is called, proxy is terminated 
+shadownContext.destroy();
 
 ```
 
