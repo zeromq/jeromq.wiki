@@ -28,7 +28,3 @@ JeroMQ ported guide [examples](https://github.com/zeromq/jeromq/tree/master/src/
  * enabled by default in Java SE 6u23 and later. In Java SE 7, use of compressed oops is the default for 64-bit JVM processes when -Xmx isn't specified and for values of -Xmx less than 32 gigabytes.
 * -XX:+UseBiasedLocking might increase performance a little bit or not
 * -XX:+UseNUMA could increase performance 
-
-## Additional information
-
-These [slides](http://www.slideshare.net/dongminyu/zeromq-jeromq) may help if you want to contribute to the project. It visualizes the [Internal Architecture of libzmq](http://zeromq.org/whitepapers:architecture) page.
