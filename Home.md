@@ -9,7 +9,7 @@ JeroMQ ported guide [examples](https://github.com/zeromq/jeromq/tree/master/src/
 ## Cautions
 
 * Context.term() must be called before interrupting a thread by Thread.interrupt. Otherwise internal pipe which is used to signal ZMQ commands will be shutdown unexpectedly.  
-* [Sharing ZContext] (https://github.com/zeromq/jeromq/wiki/Sharing-ZContext-between-thread)
+* [Sharing ZContext](https://github.com/zeromq/jeromq/wiki/Sharing-ZContext-between-thread)
 
 ## Common mistakes (Already mentioned at the [zguide](http://zguide.zeromq.org/) )
 * Close all the sockets properly otherwise Context.term() will wait forever
